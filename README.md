@@ -4,13 +4,13 @@
     </a>
 </h2>
 <h2 align="center">
-    CHAT ROOM DÙNG UDP MULTICAST
+    HỆ THỐNG PHÂN TÍCH TÀI CHÍNH HÒA PHÁT – WEB FLASK + POWER BI
 </h2>
 <div align="center">
     <p align="center">
-        <img alt="AIoTLab Logo" width="170" src="https://github.com/user-attachments/assets/711a2cd8-7eb4-4dae-9d90-12c0a0a208a2" />
-        <img alt="AIoTLab Logo" width="180" src="https://github.com/user-attachments/assets/dc2ef2b8-9a70-4cfa-9b4b-f6c2f25f1660" />
-        <img alt="DaiNam University Logo" width="200" src="https://github.com/user-attachments/assets/77fe0fd1-2e55-4032-be3c-b1a705a1b574" />
+        <img alt="Logo Hòa Phát" width="160" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hoaphat_logo.svg/800px-Hoaphat_logo.svg.png" />
+        <img alt="DaiNam University Logo" width="180" src="https://github.com/user-attachments/assets/77fe0fd1-2e55-4032-be3c-b1a705a1b574" />
+        <img alt="Python Flask Logo" width="160" src="https://www.vectorlogo.zone/logos/pocoo_flask/pocoo_flask-ar21.svg" />
     </p>
 
 [![AIoTLab](https://img.shields.io/badge/AIoTLab-green?style=for-the-badge)](https://www.facebook.com/DNUAIoTLab)
@@ -20,137 +20,89 @@
 </div>
 
 ---
+
 ## 📖 1. Giới thiệu hệ thống
-Chat Room là một ứng dụng giao tiếp nhóm được thiết kế để hỗ trợ trao đổi tin nhắn theo thời gian thực giữa nhiều người dùng trong cùng một mạng nội bộ (LAN) thông qua giao thức UDP Multicast. Hệ thống cho phép người dùng gửi và nhận tin nhắn mà không cần một máy chủ trung tâm, tận dụng đặc điểm truyền phát dữ liệu đa điểm của multicast để tối ưu hóa hiệu suất mạng. Ứng dụng cung cấp giao diện thân thiện với người dùng, hỗ trợ lưu trữ lịch sử trò chuyện vào file log, và được xây dựng với mục tiêu đơn giản hóa quy trình giao tiếp nhóm trong các môi trường như văn phòng, lớp học, hoặc các sự kiện nội bộ.
-Hệ thống bao gồm hai thành phần chính:
+Dự án **Phân tích tài chính Tập đoàn Hòa Phát (HPG)** được xây dựng nhằm đánh giá hiệu quả hoạt động kinh doanh giai đoạn **2019–2023**, thông qua các báo cáo:
+- Báo cáo kết quả kinh doanh  
+- Bảng cân đối kế toán  
+- Báo cáo lưu chuyển tiền tệ  
 
-MulticastChatMain: Chịu trách nhiệm xử lý các tác vụ mạng, bao gồm gửi và nhận tin nhắn qua UDP Multicast.
-MulticastChatApp: Quản lý giao diện người dùng, hiển thị tin nhắn, và lưu trữ dữ liệu chat.
+Hệ thống gồm hai phần chính:
+- **Web Flask**: hiển thị giao diện doanh nghiệp, sản phẩm, tin tức, báo cáo tài chính và dashboard BI.
+- **Power BI Dashboard**: trình bày dữ liệu trực quan, phân tích xu hướng tài chính theo thời gian.
 
-Với thiết kế này, Chat Room không chỉ mang lại trải nghiệm giao tiếp hiệu quả mà còn dễ dàng mở rộng để tích hợp thêm các tính năng nâng cao trong tương lai.
-## 🔧 2. Công nghệ sử dụng
-Java: Sử dụng Java làm ngôn ngữ chính nhờ tính đa nền tảng, hỗ trợ tốt các thư viện mạng và giao diện người dùng. Phiên bản JDK (ví dụ: OpenJDK 17) được sử dụng để đảm bảo tương thích với các môi trường phát triển hiện đại.
-
-#### Java Core và Multithreading: 
-Sử dụng ExecutorService (thuộc gói java.util.concurrent) để quản lý một pool các luồng (thread) trên server, cho phép xử lý đồng thời nhiều kết nối client mà không cần tạo thủ công từng Thread. Điều này giúp cải thiện hiệu suất và quản lý tài nguyên hiệu quả hơn so với sử dụng Thread trực tiếp. Ví dụ: Executors.newFixedThreadPool() được dùng để giới hạn số luồng tối đa, mỗi luồng xử lý một client.
-
-#### Thư Viện và Framework:
-Xây dựng giao diện đồ họa (GUI) cho client sử dụng các thành phần của gói javax.swing.*:
-
-        Java Swing: Được sử dụng để xây dựng giao diện đồ họa (GUI) với các thành phần như JFrame, JTextArea, JTextField, và JButton. Swing cung cấp khả năng tùy chỉnh cao và dễ tích hợp với các ứng dụng Java.
-        
-        Java Networking API: Sử dụng các lớp như MulticastSocket, DatagramPacket, để triển khai giao thức UDP Multicast, cho phép truyền dữ liệu đa điểm hiệu quả.
-
-Swing cung cấp giao diện thân thiện, dễ tùy chỉnh mà không cần thư viện bên ngoài.
-
-#### Công nghệ mạng:
-        UDP Multicast: Sử dụng giao thức UDP Multicast để truyền tin nhắn đến nhiều người nhận trong cùng một nhóm (ví dụ: địa chỉ multicast 224.0.0.69, cổng 3000). Phương pháp này giảm tải băng thông so với gửi riêng lẻ đến từng client.
-        
-        Socket: Được client sử dụng để kết nối đến server thông qua địa chỉ IP và port.
-        
-        Threading: Sử dụng luồng (thread) trong Java để xử lý nhận tin nhắn đồng thời với giao diện, đảm bảo ứng dụng không bị treo khi chờ dữ liệu mạng.
-
-#### File I/O:
-
-        File I/O: Sử dụng lớp BufferedWriter và FileWriter để ghi lại lịch sử chat vào file chat_log.txt, hỗ trợ lưu trữ dài hạn và dễ dàng truy xuất.
-
-#### Hỗ trợ:
-
-    java.util.Date hoặc java.time.LocalDateTime: Tạo timestamp cho mỗi tin nhắn để ghi vào file và hiển thị trên giao diện, giúp người dùng theo dõi thời gian gửi.
-    ArrayList: Quản lý danh sách các client đang kết nối trên server (lưu trữ PrintWriter hoặc DataOutputStream của từng client) để broadcast tin nhắn. Có thể mở rộng để lưu danh sách tên người dùng và trạng thái online/offline.
-Không sử dụng thư viện bên ngoài, đảm bảo ứng dụng nhẹ và dễ triển khai trên mọi môi trường Java.
-## 🚀 3. Hình ảnh các chức năng
-
-<p align="center">
-  <img src="picture/Screenshot 2025-09-16 141353.png" alt="Ảnh 1" width="800"/>
-</p>
-
-<p align="center">
-  <em>Hình 1:  Chức năng đăng nhập</em>
-</p>
-
-<p align="center">
-  <img src="picture/Screenshot 2025-09-16 134828.png" alt="Ảnh 2" width="800"/>
-</p>
-<p align="center">
-  <em> Hình 2: Giao diện của server và client khi chat </em>
-</p>
-
-
-<p align="center">
-  <img src="picture/Screenshot 2025-09-16 140817.png" alt="Ảnh 5" width="800"/>
-</p>
-<p align="center">
-  <em> Hình 3: Hình ảnh chat của server và client  - </em>
-</p>
-
-<p align="center">
-  <img src="picture/Screenshot 2025-09-16 140702.png" alt="Ảnh 5" width="800"/>
-</p>
-<p align="center">
-  <em> Hình 4: Thông báo khi có người thoát ra - </em>
-</p>
-
-<p align="center">
-  <img src="picture/Screenshot 2025-09-16 140708.png" alt="Ảnh 5" width="800"/>
-</p>
-<p align="center">
-  <em> Hình 5: Lịch sử chat của server hoặc client - </em>
-</p>
-
-<p align="center">
-  <img src="picture/Screenshot 2025-09-16 140754.png" alt="Ảnh 5" width="800"/>
-</p>
-<p align="center">
-  <em> Hình 6: quyền quản trị của riêng admin - </em>
-</p>
-
-<p align="center">
-  <img src="picture/Screenshot 2025-09-16 141219.png" alt="Ảnh 5" width="800"/>
-</p>
-<p align="center">
-  <em> Hình 7: Khi 1 client bị kick bởi admin - </em>
-</p>
-
-## 📝 4. Các bước cài đặt
-**Bước 1**: Chuẩn bị môi trường
-
-Cài đặt Java Development Kit (JDK):
-
-Tải JDK phiên bản 8 hoặc cao hơn (khuyến nghị OpenJDK 17) từ adoptium.net hoặc oracle.com.
-
-Cài đặt JDK theo hướng dẫn của nhà cung cấp.
-
-Sau cài đặt, kiểm tra bằng cách mở terminal và chạy:
-
-        java -version
-        
-Nếu thấy phiên bản (ví dụ: "openjdk 17.0.1"), JDK đã sẵn sàng.
-
-**Bước 2**: Tải 2 file MulticastChatApp.java và MulticastChatMain.java
-
-        Đảm bảo 2 file ở chung 1 package
-
-**Bước 3**: Mở file MulticastChatMain.java
-
-        run java và sau đó Server sẽ khởi động và hiển thị giao diện, chờ kết nối từ client. 
-
-        Mở một terminal mới (hoặc nhiều terminal để chạy nhiều client).
-
-## 5. Thông tin liên hệ
-
-**Mọi Thắc Mắc Vui Lòng Liên Hệ Theo Thông Tin Bên Dưới Dưới**
-
-**Trường**: Đại Học Đại Nam
-
-**Tác Giả**: Đỗ Huy Dũng
-
-**Lớp**: CNTT 16-03
-
-**SDT**: 0356484203
-
-**EMAIL**: dohuydung24@gmail.com
-    
-© 2025 AIoTLab, Faculty of Information Technology, DaiNam University. All rights reserved.
+Trang web giúp người dùng theo dõi **doanh thu, lợi nhuận, tài sản, nợ, ROA, ROE, dòng tiền**, hỗ trợ việc **phân tích dữ liệu và ra quyết định kinh doanh**.
 
 ---
+
+## 🔧 2. Công nghệ sử dụng
+#### 💻 Ngôn ngữ & Framework:
+- **Python 3.11 + Flask** – xử lý backend và định tuyến trang  
+- **HTML5 / CSS3 / Bootstrap 5** – thiết kế giao diện hiện đại  
+- **JavaScript** – tạo tương tác động  
+- **Power BI Embedded** – tích hợp dashboard tài chính trực quan  
+- **Pandas / Numpy** – xử lý dữ liệu tài chính
+
+#### 💾 Cơ sở dữ liệu:
+- SQLite / PostgreSQL dùng để lưu trữ thông tin doanh nghiệp, báo cáo và sản phẩm.
+
+#### 📊 Dữ liệu tài chính:
+- Dữ liệu 5 năm (2019–2023) gồm doanh thu, lợi nhuận, EPS, tài sản, nợ phải trả, vốn chủ và lưu chuyển tiền tệ (CFO, CFI, CFF).
+
+---
+
+## 🚀 3. Cấu trúc & Cài đặt hệ thống
+#### Cấu trúc thư mục:
+
+#### Cài đặt:
+1️⃣ **Tạo môi trường ảo và cài thư viện**
+```bash
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python app.py
+3️⃣ Mở trình duyệt:
+👉 http://127.0.0.1:5000
+💡 4. Giao diện và Dashboard
+<p align="center"> <img src="picture/homepage.png" alt="Trang chủ Hòa Phát" width="800"/> <em>Trang chủ giới thiệu Hòa Phát – nền tảng công nghiệp Việt Nam</em> </p> <p align="center"> <img src="picture/bi_dashboard.png" alt="Dashboard BI" width="800"/> <em>Dashboard Power BI hiển thị doanh thu, lợi nhuận và cơ cấu tài sản</em> </p> <p align="center"> <img src="picture/bctc.png" alt="Báo cáo tài chính" width="800"/> <em>Báo cáo kết quả kinh doanh, bảng cân đối kế toán và lưu chuyển tiền tệ</em> </p>
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+@app.route('/gioi-thieu')
+def about():
+    return render_template('about.html')
+
+@app.route('/san-pham')
+def products():
+    return render_template('products.html')
+
+@app.route('/tin-tuc')
+def news():
+    return render_template('news.html')
+
+@app.route('/bctc')
+def financial():
+    return render_template('financial.html')
+
+@app.route('/bi')
+def dashboard():
+    return render_template('bi.html')
+
+if __name__ == '__main__':
+    app.run(debug=True)
+🧮 6. Tính năng chính
+
+Hiển thị chuỗi giá trị luyện thép khép kín
+
+Cập nhật tin tức Hòa Phát mới nhất
+
+Trình bày báo cáo tài chính 5 năm (2019–2023)
+
+Phân tích chỉ số ROA, ROE, EPS, D/E, biên lợi nhuận
+
+Dashboard Power BI giúp theo dõi dữ liệu theo thời gian thực
